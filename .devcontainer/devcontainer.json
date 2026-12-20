@@ -1,0 +1,15 @@
+{
+  "name": "Fedora Desktop Cloud PC",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "fedora",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Fedora Desktop (noVNC)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "sudo /usr/local/bin/start-desktop.sh"
+}
